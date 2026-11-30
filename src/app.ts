@@ -1,4 +1,4 @@
-import express, { NextFunction, Request, Response } from "express";
+import express, { type NextFunction, type Request, type Response } from "express";
 import booksRouter from "./books/books.router.ts";
 import moviesRouter from "./movies/movies.router.ts";
 import reviewsRouter from "./reviews/reviews.router.ts";

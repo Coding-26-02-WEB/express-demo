@@ -1,4 +1,4 @@
-import { Response, Request, NextFunction } from "express";
+import type { Response, Request, NextFunction } from "express";
 import { createReview, deleteReview, getReviewsByBookId } from "./reviews.service.ts";
 import { sendSuccess } from "../utils/sendSuccess.ts";
 import { ReviewIdInvalidError } from "./reviews.errors.ts";

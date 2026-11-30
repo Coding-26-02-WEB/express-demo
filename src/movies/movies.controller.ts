@@ -1,4 +1,4 @@
-import { Response, Request, NextFunction } from "express";
+import type { Response, Request, NextFunction } from "express";
 import { getAllMovies, getMovieById } from "./movies.service.ts";
 import { sendSuccess } from "../utils/sendSuccess.ts";
 import { MovieIdInvalidError } from "./movies.errors.ts";

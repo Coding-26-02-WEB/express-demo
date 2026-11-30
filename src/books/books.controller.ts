@@ -1,4 +1,4 @@
-import { Response, Request, NextFunction } from "express";
+import type { Response, Request, NextFunction } from "express";
 import { createBook, getAllBooks, getBookById, searchBook } from "./books.service.ts";
 import { BookSearchQueryMissingError } from "./books.errors.ts";
 import { sendSuccess } from "../utils/sendSuccess.ts";

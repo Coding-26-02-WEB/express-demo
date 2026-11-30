@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from "express";
+import type { Request, Response, NextFunction } from "express";
 
 export function checkApiKey(req: Request, res: Response, next: NextFunction) {
     const { apiKey } = req.query;

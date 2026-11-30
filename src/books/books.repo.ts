@@ -1,6 +1,6 @@
 import { DatabaseError } from "pg";
-import getPostgresPool from "../utils/pool.postgres";
-import { Book, NewBook } from "./books.service";
+import getPostgresPool from "../utils/pool.postgres.ts";
+import type { Book, NewBook } from "./books.service.ts";
 import { BookAlreadyExistsError } from "./books.errors.ts";
 
 const pool = getPostgresPool();

@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 
 export class MovieNotFoundError extends Error {
     constructor(movieId: number) {
