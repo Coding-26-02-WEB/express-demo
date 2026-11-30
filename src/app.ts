@@ -28,7 +28,7 @@ app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
 }));
 
 // app.use(logger);
-app.use(morgan("dev"));
+app.use(morgan(":date[iso] :remote-addr :method :url :status :response-time ms"));
 app.use(express.json());
 // app.use(checkApiKey);
 
