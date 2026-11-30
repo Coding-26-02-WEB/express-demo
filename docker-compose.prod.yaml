@@ -1,0 +1,24 @@
+# Produktions-Overrides für den Server (z. B. VPS bei Hetzner).
+# Wird ÜBER die normale docker-compose.yaml gelegt, nur die Unterschiede stehen hier:
+#
+#   docker compose -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build
+#
+# Lokal entwickelst du weiter ganz normal mit: docker compose up
+
+services:
+  db:
+    # Postgres NICHT ins Internet freigeben.
+    # Die API erreicht die DB trotzdem über das interne Docker-Netzwerk (Host "db", Port 5432).
+    # !reset [] löscht die "ports"-Liste aus der docker-compose.yaml (statt sie zu ergänzen).
+    ports: !reset []
+
+  api:
+    # Kein "tsx watch" (Dev-Modus) auf dem Server, sondern normal starten.
+    # Node 24 kann .ts-Dateien direkt ausführen (Type Stripping).
+    command: ["npm", "run", "start"]
+    # Den lokalen ./src-Ordner NICHT in den Container mounten.
+    # Auf dem Server soll genau der Code laufen, der beim Build ins Image kopiert wurde.
+    volumes: !reset []
+    # API erst starten, wenn der DB-Container läuft.
+    depends_on:
+      - db
