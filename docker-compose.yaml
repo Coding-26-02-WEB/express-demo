@@ -19,6 +19,18 @@ services:
       #            (ab Postgres 18: /var/lib/postgresql, NICHT mehr .../data)
       #   -> Postgres schreibt dorthin, die Daten liegen aber in pgdata -> überleben Löschen/Neustart
       - pgdata:/var/lib/postgresql
+      - ./db-init:/docker-entrypoint-initdb.d
+
+  api:
+    container_name: express-api
+    build: .
+    restart: always
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    volumes:
+      - ./src:/server/src
 
 volumes:
   pgdata:                         # meldet den Speicher "pgdata" bei Docker an
